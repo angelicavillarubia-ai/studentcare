@@ -1,0 +1,361 @@
+.site-chrome {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #dbe4ef;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  position: relative;
+  z-index: 10;
+}
+.site-name {
+  padding: 10px 28px 4px;
+  color: #06503a;
+  font-size: clamp(15px, 1.7vw, 19px);
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  line-height: 1.25;
+}
+.site-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 30px;
+  padding: 16px 40px 10px;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.site-nav a {
+  color: #065f42;
+  text-decoration: none;
+}
+.site-nav a:not(.nav-btn):hover,
+.site-nav a:not(.nav-btn):focus {
+  text-decoration: underline;
+}
+
+/* ---------- Header buttons ---------- */
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #065f42;
+  font: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  border-color: #0f9d6a;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+.site-nav a.nav-btn:hover {
+  background: #e9f6ef;
+  text-decoration: none;
+}
+.nav-btn:active {
+  transform: translateY(1px);
+}
+.nav-btn:focus-visible {
+  outline: 3px solid #86d9b6;
+  outline-offset: 2px;
+}
+.nav-btn[aria-current="page"] {
+  background: #0f9d6a;
+  box-shadow: inset 0 -2px 0 #0f9d6a;
+}
+/*-------login-------*/
+.site-nav a.nav-btn-outline {
+  border-color: #0f9d6a;
+  color: #0b7a54;
+}
+.site-nav a.nav-btn-outline:hover {
+  background: #0f9d6a;
+  color: #fff;
+}
+
+.site-nav a.nav-btn-primary {
+  border-color: #0f9d6a;
+  color: #0f9d6a;
+  box-shadow: 0 2px 6px rgba(15, 157, 106, 0.28);
+}
+.site-nav a.nav-btn-primary:hover {
+  background: #0b7a54;
+  border-color: #0b7a54;
+  color: #fff;
+}
+
+/* the page you are on: Register keeps its outline, Log-in gets darker with a light underline */
+.site-nav a.nav-btn-outline[aria-current="page"] {
+  background: #0f9d6a;
+  color: #fff;
+}
+.site-nav a.nav-btn-primary[aria-current="page"] {
+  color: #fff;
+  border-color: #0b7a54;
+  box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.55);
+}
+
+.site-nav a.nav-btn-danger {
+  border-color: #dc2626;
+  color: #b91c1c;
+}
+.site-nav a.nav-btn-danger:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-btn {
+    transition: none;
+  }
+}
+.site-nav-separator {
+  color: #9aa8ba;
+}
+.site-footer {
+  width: 100%;
+  padding: 18px 28px;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .site-name {
+    padding: 9px 18px 4px;
+    line-height: 1.25;
+  }
+  .site-header {
+    min-height: 28px;
+    padding: 0 18px 7px;
+    justify-content: center;
+  }
+  .nav-btn {
+    min-height: 38px;
+    padding: 0 14px;
+  }
+  .site-footer {
+    padding: 16px 18px;
+  }
+}
+/* ---------- Messages (error / success / info) ---------- */
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.error-message,
+.success-message,
+.info-message {
+  position: relative;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  animation: msg-in 0.25s ease-out;
+  overflow-wrap: anywhere;
+}
+.error-message::before,
+.success-message::before,
+.info-message::before {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}
+.error-message {
+  background: #fef3f2;
+  border-color: #fda29b;
+  border-left-color: #d92d20;
+  color: #912018;
+}
+.error-message::before {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  content: "\2715";
+  background: #d92d20;
+}
+.success-message {
+  background: #ecfdf3;
+  border-color: #a6f4c5;
+  border-left-color: #12b76a;
+  color: #05603a;
+}
+.success-message::before {
+  content: "\2713";
+  background: #12b76a;
+}
+.info-message {
+  background: #eff8ff;
+  border-color: #b2ddff;
+  border-left-color: #2e90fa;
+  color: #175cd3;
+}
+.info-message::before {
+  content: "i";
+  background: #2e90fa;
+  font-style: italic;
+}
+.error-message strong {
+  color: #d92d20;
+  font-size: 1.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small message under a single form field: no box, just red text with a dot */
+.error-message.field-error {
+  display: block;
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  animation: none;
+  color: #d92d20;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.error-message.field-error::before {
+  content: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .error-message,
+  .success-message,
+  .info-message {
+    animation: none;
+  }
+}
+.field-error:empty {
+  display: none;
+}
+.input-error {
+  border-color: #d92d20 !important;
+  background-color: #fffbfa !important;
+  box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.12) !important;
+}
+.required-label::after {
+  content: " *";
+  color: #dc2626;
+  font-weight: 700;
+}
+.site-form-error {
+  margin-top: 6px;
+  color: #d92d20;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.site-form-error:empty {
+  display: none;
+}
+
+/* ---------- Student ID field (signup): live state + progress ---------- */
+.input-box {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.input-box:focus-within {
+  border-color: #0e9f6e;
+  box-shadow: 0 0 0 4px rgba(14, 159, 110, 0.18);
+}
+.input-box.ok {
+  border-color: #12b76a;
+  background: #f6fef9;
+  box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.12);
+}
+.input-box.bad {
+  border-color: #d92d20;
+  background: #fffbfa;
+  box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.1);
+}
+.input-box.ok .input-icon {
+  color: #12b76a;
+}
+.input-box.bad .input-icon {
+  color: #d92d20;
+}
+.id-status {
+  margin-left: 8px;
+  font-size: 18px;
+}
+.id-status.ok {
+  color: #12b76a;
+}
+.id-status.bad {
+  color: #d92d20;
+}
+#id_number {
+  letter-spacing: 2px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#id_number::placeholder {
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+.id-progress {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+}
+.id-progress span {
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+  background: #e4e9f2;
+  transition: background 0.2s ease;
+}
+.id-progress span.on {
+  background: #0e9f6e;
+}
+.id-progress.done span.on {
+  background: #12b76a;
+}
+.id-progress b {
+  color: #98a2b3;
+  font-size: 12px;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .input-box,
+  .id-progress span {
+    transition: none;
+  }
+}
