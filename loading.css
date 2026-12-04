@@ -1,0 +1,30 @@
+/* Loading circle on buttons (added by loading.js while a click is being processed) */
+.is-loading {
+  position: relative;
+  pointer-events: none; /* blocks a second click */
+  opacity: 0.85;
+  cursor: progress;
+}
+.is-loading::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  margin-right: 8px;
+  vertical-align: -0.15em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: sc-spin 0.7s linear infinite;
+}
+@keyframes sc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-loading::before {
+    animation-duration: 1.8s;
+  }
+}
